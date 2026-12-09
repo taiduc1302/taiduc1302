@@ -75,6 +75,19 @@ Picks a **model, reasoning effort and execution mode** for a task, then learns f
 
 </details>
 
+## 🔒 In private development
+
+Most of my construction tools live in private repos because they run on real project work. Some of them will go public once they are cleaned up and rebuilt on synthetic data.
+
+- 🗺️ **screen2xyz** — civil plan digitizer and takeoff engine: reads PDF plans, proposes reviewable quantities and writes native Bluebeam markups
+- ⛏️ **excavation-grid-model** — grid model for cut/fill and bulk excavation volumes
+- 🚜 **agtek-bulk-takeoff-kit** — automation and reconciliation for bulk-excavation takeoff in AGTEK Gradework
+- 🎬 **project-story-3d** — 3D/4D walkthrough of civil works built from takeoff markups
+- 📡 **canada-tender-finder** · **buildmatch-tender-finder** — public tender discovery, scoring and bid preparation for the Canadian construction market
+- 🎓 **civil-estimating-trainer** — offline trainer for heavy-civil estimating vocabulary and standards
+
+<sub>🔜 Watch this space — or <a href="https://www.linkedin.com/in/vutaiduc/">message me on LinkedIn</a> if one of these is relevant to your work.</sub>
+
 ## 🧰 Toolbox
 
 <p>
