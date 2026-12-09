@@ -1,4 +1,4 @@
-<img src="assets/banner.svg" width="100%" alt="Mickey Vu — AI workflows for heavy-civil estimating. Animation: an AI proposes a takeoff measurement along a road centreline, then a person checks it.">
+<img src="assets/banner.svg" width="100%" alt="Mickey Vu — AI workflows for heavy-civil estimating. The wooden VU logo grows roots that turn into a storm pipe in profile; an AI proposes its length and a person checks it, while green contribution squares drift off like leaves.">
 
 <p align="center">
   <img src="assets/typing.svg" width="88%" alt="Typing line: building MCP tools for Bluebeam takeoff / AI prepares, a person checks, a person decides / turning civil drawings into reviewable quantities / local-first, synthetic data, tested">
