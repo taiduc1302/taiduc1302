@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/open_to-collaboration-E8590C?style=for-the-badge&labelColor=2A1C12" alt="Open to collaboration">
 </p>
 
-## 👋 Hi, I'm Mickey
+## 👋 Hi, I'm Mike
 
 I build **AI tools and agent workflows for the work I actually do**. Most of it is heavy-civil construction estimating in British Columbia — drawings, quantities, quotes, bids. The rest is whatever I need next: language learning, research, design, a few small games.
 
