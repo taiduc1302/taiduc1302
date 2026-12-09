@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-night.svg">
-  <img src="assets/banner-day.svg" width="100%" alt="MIKE VU spelled in real mossy logs. The scene follows the seasons and the viewer's light or dark theme; an ember glows at the base, and a dimension under VU is proposed by AI and then checked by a person.">
+  <img src="assets/banner-day.svg" width="100%" alt="MIKE VU spelled in mossy logs with sprouts. The scene follows the seasons and the viewer's light or dark theme; an ember glows at the base, and a dimension under VU is proposed by AI and then checked by a person.">
 </picture>
 
 <p align="center">
