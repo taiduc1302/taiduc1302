@@ -14,6 +14,7 @@ import urllib.request
 from pathlib import Path
 from xml.sax.saxutils import escape
 
+import extras
 from svgkit import (BARK, BARK_SOFT, CARD, DUST, LINE, MOSS, MOSS_LIGHT, PAPER, PAPER_DEEP, SERIES,
                     font_css)
 
@@ -34,6 +35,7 @@ query($login: String!) {
       totalCount
       nodes {
         name description url pushedAt stargazerCount
+        defaultBranchRef { target { ... on Commit { history(first: 5) { nodes { oid messageHeadline committedDate } } } } }
         languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
           edges { size node { name color } }
         }
@@ -238,6 +240,29 @@ def main() -> None:
     (ROOT / "assets").mkdir(exist_ok=True)
     (ROOT / "assets" / "stats.svg").write_text(card(u), encoding="utf-8")
     (ROOT / "assets" / "forest.svg").write_text(forest(u), encoding="utf-8")
+
+    # trophy shelf
+    cal = u["contributionsCollection"]["contributionCalendar"]
+    days = [d for w in cal["weeks"] for d in w["contributionDays"]]
+    cur, best = streaks(days)
+    trees = sum(1 for w in cal["weeks"][-52:] if any(d["contributionCount"] for d in w["contributionDays"]))
+    total = cal["totalContributions"]
+    shelf = [(f"{total / 1000:.1f}k" if total >= 1000 else str(total), "contributions / year"),
+             (str(best), "longest streak, days"), (str(cur), "current streak"),
+             (str(u["repositories"]["totalCount"]), "public repos"), (str(trees), "trees in the forest")]
+    (ROOT / "assets" / "trophies.svg").write_text(extras.trophy_shelf(shelf), encoding="utf-8")
+
+    # latest commits across public repos (not this profile repo, not bot chores)
+    commits = []
+    for r in u["repositories"]["nodes"]:
+        if r["name"] == USER or not r.get("defaultBranchRef"):
+            continue
+        for c in r["defaultBranchRef"]["target"]["history"]["nodes"]:
+            if c["messageHeadline"].lower().startswith(("chore:", "merge ")):
+                continue
+            commits.append({"repo": r["name"], "message": c["messageHeadline"], "date": c["committedDate"], "sha": c["oid"][:7]})
+    commits.sort(key=lambda c: c["date"], reverse=True)
+    (ROOT / "assets" / "gitlog.svg").write_text(extras.git_log(commits), encoding="utf-8")
 
     readme = ROOT / "README.md"
     text = readme.read_text(encoding="utf-8")

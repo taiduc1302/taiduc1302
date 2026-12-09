@@ -13,6 +13,14 @@
   <img src="https://img.shields.io/badge/open_to-collaboration-E8590C?style=for-the-badge&labelColor=2A1C12" alt="Open to collaboration">
 </p>
 
+<p align="center">
+  <a href="https://github.com/taiduc1302/taiduc1302/issues/new?title=%F0%9F%91%8B%20Hi%20Mike!&body=Just%20stopping%20by%20to%20say%20hi.%20(Submit%20this%20issue%20and%20your%20avatar%20lands%20on%20Mike%27s%20profile.)"><img src="https://img.shields.io/badge/%F0%9F%91%8B_wave_at_Mike-click,_submit,_appear_below-E8590C?style=for-the-badge&labelColor=2A1C12" alt="Wave at Mike: click, submit the issue, and your avatar appears below"></a>
+</p>
+
+<!--WAVES:START-->
+<p align="center"><sub>No waves yet. Be the first 🌱</sub></p>
+<!--WAVES:END-->
+
 ## 👋 Hi, I'm Mike
 
 I build **AI tools and agent workflows for the work I actually do**. Most of it is heavy-civil construction estimating in British Columbia — drawings, quantities, quotes, bids. The rest is whatever I need next: language learning, research, design, a few small games.
@@ -119,17 +127,16 @@ These run on real work, so they stay private for now. Some of them may become pu
 </p>
 
 <p align="center">
+  <img src="assets/trophies.svg" width="88%" alt="Trophy shelf: contributions, streaks, public repos and trees in the forest as wooden log slices, refreshed daily">
+</p>
+
+<p align="center">
   <img src="assets/forest.svg" width="88%" alt="Contribution forest: one pine per week of the last year, its height set by that week's contributions. Refreshed daily.">
 </p>
 
-**🔭 Recently pushed** <sub>(updated daily)</sub>
-
-<!--RECENT:START-->
-- [`design-reference-library`](https://github.com/taiduc1302/design-reference-library) — Curated, implementation-ready UI patterns and a framework-neutral component kit. Synthetic data only. <sub>· pushed Dec 09, 2026</sub>
-- [`ai-model-advisor`](https://github.com/taiduc1302/ai-model-advisor) — Pick an AI model, reasoning effort and execution mode for a task, then learn from the real outcome. Local-first web UI and CLI. <sub>· pushed Dec 09, 2026</sub>
-- [`civil-takeoff-markups-mcp`](https://github.com/taiduc1302/civil-takeoff-markups-mcp) — Method, synthetic sheet and checks for letting an AI agent place native takeoff measurements in Bluebeam through MCP. Every quantity stays a proposal until a person approves it. <sub>· pushed Dec 09, 2026</sub>
-- [`civil-bid-readiness-auditor`](https://github.com/taiduc1302/civil-bid-readiness-auditor) — Civil Estimate Review Auditor: deterministic, local-first review queue for CSV/XLSX civil estimate exports. Findings for a person to review, not a bid approval. <sub>· pushed Dec 09, 2026</sub>
-<!--RECENT:END-->
+<p align="center">
+  <img src="assets/gitlog.svg" width="88%" alt="Terminal showing my latest commits across public repositories, refreshed daily">
+</p>
 
 <p align="center">
   <picture>
@@ -138,4 +145,4 @@ These run on real work, so they stay private for now. Some of them may become pu
   </picture>
 </p>
 
-<p align="center"><sub>All public repos use synthetic or public data only. The banner, stats, forest, snake and "recently pushed" list refresh themselves every day.</sub></p>
+<p align="center"><sub>All public repos use synthetic or public data only. The banner, stats, trophies, forest, terminal and snake refresh themselves every day; the wave wall updates the moment you wave.</sub></p>

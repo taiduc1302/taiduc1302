@@ -1,0 +1,60 @@
+name: Guestbook wave
+
+# A visitor opens an issue titled "👋 ..." from the README button.
+# The bot adds their avatar to the README, thanks them and closes the issue.
+# Only the author's login is used (GitHub logins are [A-Za-z0-9-]); the issue
+# body is never read or executed.
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: guestbook
+  cancel-in-progress: false
+
+jobs:
+  wave:
+    if: startsWith(github.event.issue.title, '👋')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const issue = context.payload.issue;
+            const login = issue.user.login;
+            if (!/^[A-Za-z0-9-]+(\[bot\])?$/.test(login) || login.endsWith('[bot]')) return;
+
+            async function read(path) {
+              const f = await github.rest.repos.getContent({ owner, repo, path });
+              return { sha: f.data.sha, text: Buffer.from(f.data.content, 'base64').toString('utf8') };
+            }
+            async function write(path, sha, text, message) {
+              await github.rest.repos.createOrUpdateFileContents({
+                owner, repo, path, sha, message,
+                content: Buffer.from(text, 'utf8').toString('base64'),
+              });
+            }
+
+            const w = await read('data/waves.json');
+            const data = JSON.parse(w.text);
+            data.total = (data.total || 0) + 1;
+            data.recent = [{ login, at: new Date().toISOString() }, ...(data.recent || []).filter(x => x.login !== login)].slice(0, 24);
+            await write('data/waves.json', w.sha, JSON.stringify(data, null, 1) + '\n', `chore: wave from ${login}`);
+
+            const r = await read('README.md');
+            const faces = data.recent.slice(0, 14).map(x =>
+              `<a href="https://github.com/${x.login}"><img src="https://github.com/${x.login}.png?size=80" width="40" height="40" alt="${x.login}" title="${x.login}"></a>`).join('\n');
+            const who = data.total === 1 ? '1 wave so far' : `${data.total} waves so far`;
+            const block = `<!--WAVES:START-->\n<p align="center">\n${faces}\n</p>\n<p align="center"><sub>${who} · newest first</sub></p>\n<!--WAVES:END-->`;
+            const text = r.text.replace(/<!--WAVES:START-->[\s\S]*?<!--WAVES:END-->/, block);
+            if (text !== r.text) await write('README.md', r.sha, text, `chore: guestbook wave from ${login}`);
+
+            await github.rest.issues.createComment({ owner, repo, issue_number: issue.number,
+              body: `Thanks for the wave, @${login}! 👋🌲 Your avatar is now on [my profile](https://github.com/${owner}).` });
+            await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed', state_reason: 'completed' });
