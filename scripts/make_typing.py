@@ -5,6 +5,8 @@ Pure SVG + CSS, no external service. Run: python scripts/make_typing.py
 from pathlib import Path
 from xml.sax.saxutils import escape
 
+from svgkit import BARK, EMBER, LINE, MOSS, font_css
+
 PHRASES = [
     "building MCP tools for Bluebeam takeoff",
     "AI prepares · a person checks · a person decides",
@@ -15,7 +17,7 @@ SLOT = 4.0           # seconds per phrase
 CHAR_W = 10.8        # px per character at 18px (forced with textLength)
 X0 = 52              # where each phrase starts
 W, H = 760, 52
-BG = "#0d1117"
+BG = "#f7f3ef"
 
 TOTAL = SLOT * len(PHRASES)
 
@@ -25,12 +27,13 @@ def pct(seconds: float) -> str:
 
 
 css = [
-    '.m{font-family:"Cascadia Code",Consolas,"SF Mono",Menlo,monospace;font-size:18px}',
+    font_css("mono"),
+    ".m{font-size:18px}",
     ".blink{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}",
 ]
 body = [
-    f'<rect width="{W}" height="{H}" rx="10" fill="{BG}" stroke="#30363d"/>',
-    '<text x="22" y="32" class="m" fill="#5eead4">❯</text>',
+    f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="26" fill="{BG}" stroke="{LINE}"/>',
+    f'<text x="24" y="32" class="m f-mono" fill="{MOSS}">❯</text>',
 ]
 
 for i, phrase in enumerate(PHRASES):
@@ -58,10 +61,10 @@ for i, phrase in enumerate(PHRASES):
 
     # one group per phrase, visible only in its own slot, so covers never hide other phrases
     body.append(f'<g class="k k{i}">'
-                f'<text x="{X0}" y="32" class="m" fill="#e6edf3" textLength="{width:.1f}" '
+                f'<text x="{X0}" y="32" class="m f-mono" fill="{BARK}" textLength="{width:.1f}" '
                 f'lengthAdjust="spacingAndGlyphs">{escape(phrase)}</text>'
                 f'<g class="cv c{i}"><rect x="{X0}" y="6" width="{W}" height="40" fill="{BG}"/>'
-                f'<rect x="{X0 + 2}" y="16" width="10" height="21" fill="#f59e0b" class="blink"/></g></g>')
+                f'<rect x="{X0 + 2}" y="16" width="10" height="21" fill="{EMBER}" class="blink"/></g></g>')
 
 # Reduced motion: show the second phrase, still, no cursor.
 w1 = len(PHRASES[1]) * CHAR_W
@@ -70,7 +73,9 @@ css.append("@media (prefers-reduced-motion:reduce){.cv,.k,.blink{animation:none}
 
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
        f'role="img" aria-label="{escape(" / ".join(PHRASES))}">\n<style>{"".join(css)}</style>\n'
-       + "\n".join(body) + "\n</svg>\n")
+       + f'<clipPath id="pill"><rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="25"/></clipPath>\n'
+       + body[0] + "\n" + body[1] + '\n<g clip-path="url(#pill)">\n' + "\n".join(body[2:]) + "\n</g>\n"
+       + f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="26" fill="none" stroke="{LINE}"/>\n</svg>\n')
 
 target = Path(__file__).resolve().parent.parent / "assets" / "typing.svg"
 target.parent.mkdir(parents=True, exist_ok=True)

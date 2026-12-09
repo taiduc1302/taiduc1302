@@ -1,208 +1,179 @@
-"""Build assets/banner.svg around the wooden "VU" avatar.
+"""Build assets/banner.svg: the wooden VU scene with type, motion and one takeoff markup.
 
-The avatar's roots grow into the ground and turn into a storm pipe in profile
-(manholes, a proposed length that a person then checks). Leaves are
-contribution-graph squares drifting off the sprouts. Pure SVG + CSS; the avatar
-is embedded as base64 so GitHub can show it inside an <img>.
+Needs assets/scene.webp (scripts/make_scene.py) and assets/fonts (scripts/make_fonts.py).
+Motion: falling water drops with splashes, a breathing ember with sparks, drifting
+needles and leaves, and a Bluebeam-style dimension that an AI proposes and a
+person checks. Everything still renders as a clean frame with reduced motion.
 
 Run: python scripts/make_banner.py
 """
 import base64
-from pathlib import Path
+import random
 
-ROOT = Path(__file__).resolve().parent.parent
-AVATAR = ROOT / "assets" / "avatar.jpg"
+from svgkit import (BARK, BARK_SOFT, DUST, EMBER, EMBER_SOFT, LINE, MOSS, OK, OK_SOFT, ROOT,
+                    font_css)
+
+W, H = 1280, 420
+SCENE = ROOT / "assets" / "scene.webp"
 OUT = ROOT / "assets" / "banner.svg"
 
-W, H = 1200, 360
-BG = "#f0ebe7"          # sampled from the avatar's background
-GROUND = 292
-
-# avatar placement: 460 px source scaled to the banner height
-AV_SIZE = 372
-AV_X, AV_Y = 790, -8
-S = AV_SIZE / 460
+# photo placement used by make_scene.py (raster x 1578 at 2x, scale 0.7749 at 2x, crop top 170)
+PX, SC, TOP = 789.0, 0.38745, 170
 
 
-def av(x, y):
-    """Avatar pixel -> banner coordinate."""
-    return AV_X + x * S, AV_Y + y * S
+def p(sx, sy):
+    """Source photo pixel -> banner coordinate."""
+    return PX + sx * SC, (sy - TOP) * SC
 
 
-def pipe_y(x):
-    return 326 + (x - 160) * 16 / 740
+scene64 = base64.b64encode(SCENE.read_bytes()).decode()
+rnd = random.Random(7)
 
+# ---- water drops: (drip point, landing y)
+drops = []
+for i, ((sx, sy), land) in enumerate([((45, 520), 322), ((1197, 455), 333), ((862, 440), 256)]):
+    x, y = p(sx, sy)
+    dur = 4.2 + i * 1.1
+    delay = 0.8 + i * 1.6
+    fall = land - y
+    drops.append(f'''
+  <g style="--fall:{fall:.0f}px">
+    <ellipse class="drop" style="animation-duration:{dur}s;animation-delay:{delay}s" cx="{x:.1f}" cy="{y:.1f}" rx="2.6" ry="3.4" fill="url(#dropfill)" stroke="#9fb4c4" stroke-width=".6"/>
+    <ellipse class="splash" style="animation-duration:{dur}s;animation-delay:{delay}s" cx="{x:.1f}" cy="{land}" rx="9" ry="2.2" fill="none" stroke="#a9bccb" stroke-width="1"/>
+  </g>''')
 
-img64 = base64.b64encode(AVATAR.read_bytes()).decode()
-
-# sprout tips on the avatar (source pixels), where leaves start
-SPROUTS = [av(140, 128), av(332, 108), av(425, 108), av(22, 150)]
-GREENS = ["#9be9a8", "#40c463", "#30a14e", "#216e39", "#7fb069"]
-
-leaves = []
-for i in range(14):
-    sx, sy = SPROUTS[i % len(SPROUTS)]
-    sx += (i * 7) % 13 - 6
-    sy += (i * 5) % 11 - 5
-    size = 8 + (i % 3) * 2
-    color = GREENS[i % len(GREENS)]
-    path = i % 3
-    dur = 9 + (i % 4) * 1.7
-    delay = -(i * 1.37) % dur          # negative: the scene is already in motion
-    leaves.append(
-        f'<rect class="leaf f{path}" style="animation-duration:{dur:.1f}s;animation-delay:{delay:.2f}s" '
-        f'x="{sx:.0f}" y="{sy:.0f}" width="{size}" height="{size}" rx="2" fill="{color}"/>')
-
-needles = []
+# ---- ember and sparks
+ex, ey = p(512, 972)
+sparks = []
 for i in range(6):
-    sx, sy = SPROUTS[(i + 1) % len(SPROUTS)]
-    dur = 11 + i * 1.3
-    delay = -(i * 2.1) % dur
-    needles.append(
-        f'<line class="leaf f{(i + 1) % 3}" style="animation-duration:{dur:.1f}s;animation-delay:{delay:.2f}s" '
-        f'x1="{sx:.0f}" y1="{sy + 10:.0f}" x2="{sx + 14:.0f}" y2="{sy + 6:.0f}" stroke="#7d8f5a" stroke-width="1.6" stroke-linecap="round"/>')
+    dx = rnd.uniform(-10, 14)
+    dur = rnd.uniform(2.4, 3.6)
+    delay = -rnd.uniform(0, dur)
+    sparks.append(f'<circle class="spark" style="--dx:{dx:.0f}px;animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s" '
+                  f'cx="{ex + rnd.uniform(-3, 3):.1f}" cy="{ey - 4:.1f}" r="{rnd.uniform(0.9, 1.6):.1f}" fill="#ffb347"/>')
 
-mh = []
-for n, x in enumerate([220, 520, 820], start=1):
-    yb = pipe_y(x) + 5
-    mh.append(f'<g class="mh" style="animation-delay:{2.3 + n * 0.15:.2f}s">'
-              f'<rect x="{x - 8}" y="{GROUND}" width="16" height="{yb - GROUND:.0f}" fill="#f7f3ef" stroke="#3c4a5a" stroke-width="1.6"/>'
-              f'<text x="{x}" y="{GROUND - 7}" text-anchor="middle" class="mono" font-size="11" fill="#6b7b8c">MH-{n}</text></g>')
+# ---- drifting needles and leaves (start near the logo, drift left over the empty paper)
+drift = []
+leaf_path = "M0 0 C3 -4 9 -4 12 0 C9 4 3 4 0 0Z"
+sprouts = [p(380, 330), p(930, 285), p(1180, 290), p(60, 395)]
+for i in range(9):
+    sx, sy = sprouts[i % 4]
+    dur = rnd.uniform(13, 20)
+    delay = -rnd.uniform(0, dur)
+    dx = -rnd.uniform(320, 520)
+    dy = rnd.uniform(140, 260)
+    rot = rnd.choice([-1, 1]) * rnd.uniform(240, 520)
+    if i % 3 == 0:
+        shape = f'<path d="{leaf_path}" fill="{"#7f9a44" if i % 2 else "#94ad55"}"/>'
+    else:
+        shape = f'<path d="M0 0 L16 -3" stroke="{"#6f7f3c" if i % 2 else "#8a6a48"}" stroke-width="1.3" stroke-linecap="round"/>'
+    drift.append(f'<g transform="translate({sx:.0f} {sy:.0f})"><g class="drift" style="--dx:{dx:.0f}px;--dy:{dy:.0f}px;--rot:{rot:.0f}deg;'
+                 f'animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s">{shape}</g></g>')
 
-ember = av(186, 356)
+# ---- dimension across the logo base
+x1, _ = p(300, 1010)
+x2, _ = p(1100, 1000)
+DY = 386
+mid = (x1 + x2) / 2
+AI_TXT, OK_TXT = "AI proposal · W = 3.40 m", "✓ 3.40 m · checked by a person"
+ai_w, ok_w = len(AI_TXT) * 6.9 + 28, len(OK_TXT) * 6.9 + 28   # JetBrains Mono: 0.6 em advance
 
-svg = f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t d">
+chips = ["takeoff", "estimate QA", "MCP agents", "human-in-the-loop"]
+chip_svg, cx = [], 62
+for i, c in enumerate(chips):
+    w = len(c) * 7.2 + 24
+    chip_svg.append(f'<g class="rise" style="animation-delay:{0.45 + i * 0.08:.2f}s">'
+                    f'<rect x="{cx}" y="262" width="{w:.0f}" height="26" rx="13" fill="#fbf8f5" fill-opacity=".85" stroke="{LINE}"/>'
+                    f'<text x="{cx + w / 2:.1f}" y="279.5" text-anchor="middle" class="f-mono" font-size="12" fill="{BARK_SOFT}">{c}</text></g>')
+    cx += w + 8
+
+svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t d">
 <title id="t">Mickey Vu — AI workflows for heavy-civil estimating</title>
-<desc id="d">The wooden VU logo. Its roots grow into the ground and become a storm pipe in profile; an AI proposes the pipe length and a person checks it. Green contribution squares drift off the sprouts like leaves.</desc>
+<desc id="d">A wooden VU made of bark and moss stands on sand. Water drips from its sprouts, an ember glows at its base, needles drift past, and a dimension line under it is proposed by AI and then checked by a person.</desc>
 <defs>
-  <clipPath id="card"><rect width="{W}" height="{H}" rx="16"/></clipPath>
-  <radialGradient id="avfade" cx="0.5" cy="0.47" r="0.5">
-    <stop offset="0.72" stop-color="#fff"/><stop offset="1" stop-color="#000"/>
+  <clipPath id="card"><rect width="{W}" height="{H}" rx="18"/></clipPath>
+  <radialGradient id="dropfill" cx=".35" cy=".3" r=".8">
+    <stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#dfe9f0" stop-opacity=".8"/><stop offset="1" stop-color="#b8cad6" stop-opacity=".6"/>
   </radialGradient>
-  <linearGradient id="avbottom" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0.76" stop-color="#fff"/><stop offset="0.86" stop-color="#000"/>
-  </linearGradient>
-  <mask id="avmask" maskContentUnits="objectBoundingBox">
-    <rect width="1" height="1" fill="url(#avfade)"/>
-  </mask>
-  <mask id="avmask2" maskContentUnits="objectBoundingBox">
-    <rect width="1" height="1" fill="url(#avbottom)"/>
-  </mask>
-  <linearGradient id="rootfade" gradientUnits="userSpaceOnUse" x1="1060" y1="0" x2="800" y2="0">
-    <stop offset="0" stop-color="#4a3524"/><stop offset="0.55" stop-color="#5d4a3a"/><stop offset="1" stop-color="#3c4a5a"/>
-  </linearGradient>
-  <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#e2d6ca"/><stop offset="1" stop-color="#d8c8b8"/>
-  </linearGradient>
-  <linearGradient id="soilfade" x1="0" x2="1">
-    <stop offset="0" stop-color="{BG}" stop-opacity="0.85"/><stop offset="0.35" stop-color="{BG}" stop-opacity="0"/>
-  </linearGradient>
-  <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-    <line x1="0" y1="0" x2="0" y2="10" stroke="#b9a48f" stroke-width="1" opacity="0.55"/>
-  </pattern>
   <radialGradient id="glow">
-    <stop offset="0" stop-color="#ffb347" stop-opacity="0.95"/><stop offset="0.4" stop-color="#ff8a00" stop-opacity="0.45"/>
-    <stop offset="1" stop-color="#ff8a00" stop-opacity="0"/>
+    <stop offset="0" stop-color="#ffd08a" stop-opacity=".95"/><stop offset=".35" stop-color="#ff8a1e" stop-opacity=".5"/>
+    <stop offset="1" stop-color="#ff6a00" stop-opacity="0"/>
   </radialGradient>
-  <filter id="paper" x="0" y="0" width="100%" height="100%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/>
-    <feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.3  0 0 0 0.06 0"/>
-  </filter>
+  <linearGradient id="textwash" x1="0" x2="1">
+    <stop offset="0" stop-color="#f2ede9" stop-opacity=".75"/><stop offset=".45" stop-color="#f2ede9" stop-opacity=".35"/><stop offset=".62" stop-color="#f2ede9" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="vignette" cx=".62" cy=".45" r=".85">
+    <stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#3b2a1e" stop-opacity=".10"/>
+  </radialGradient>
   <style>
-    .sans{{font-family:"Segoe UI",-apple-system,Helvetica,Arial,sans-serif}}
-    .mono{{font-family:"Cascadia Code",Consolas,"SF Mono",Menlo,monospace}}
-    .draw{{stroke-dasharray:100;animation:draw 2.2s ease-out both}}
+    {font_css("display", "sans", "sans-strong", "mono")}
+    .rise{{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}}
+    @keyframes rise{{from{{opacity:0;transform:translateY(12px)}}}}
+    .drop{{animation:drop 5s cubic-bezier(.55,0,1,.45) infinite;transform-box:fill-box;transform-origin:center top}}
+    @keyframes drop{{0%{{opacity:0;transform:translateY(0) scale(.4)}}12%{{opacity:1;transform:translateY(0) scale(1,1)}}
+      20%{{transform:translateY(0) scale(.9,1.25)}}38%{{opacity:1;transform:translateY(var(--fall)) scale(.8,1.3)}}39%,100%{{opacity:0;transform:translateY(var(--fall))}}}}
+    .splash{{animation:splash 5s ease-out infinite;opacity:0;transform-box:fill-box;transform-origin:center}}
+    @keyframes splash{{0%,37%{{opacity:0;transform:scale(.2)}}40%{{opacity:.9}}55%,100%{{opacity:0;transform:scale(1.6)}}}}
+    .glow{{animation:breathe 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}}
+    @keyframes breathe{{0%,100%{{opacity:.55;transform:scale(.85)}}50%{{opacity:1;transform:scale(1.2)}}}}
+    .spark{{animation:spark 3s ease-out infinite;opacity:0}}
+    @keyframes spark{{0%{{opacity:0;transform:translate(0,0)}}15%{{opacity:1}}100%{{opacity:0;transform:translate(var(--dx),-46px)}}}}
+    .drift{{animation:drift 16s linear infinite;opacity:0}}
+    @keyframes drift{{0%{{opacity:0;transform:translate(0,0) rotate(0)}}8%{{opacity:.9}}
+      50%{{transform:translate(calc(var(--dx)*.5),calc(var(--dy)*.35)) rotate(calc(var(--rot)*.5))}}
+      85%{{opacity:.7}}100%{{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}}}}
+    .dim{{stroke-dasharray:100;animation:draw 1.1s ease-out 1.3s both}}
     @keyframes draw{{from{{stroke-dashoffset:100}}to{{stroke-dashoffset:0}}}}
-    .r1{{animation-delay:.3s}}.r2{{animation-delay:.55s}}.r3{{animation-delay:.8s}}.r4{{animation-delay:1s}}
-    .pipe{{animation-delay:1.4s;animation-duration:2s}}
-    .mh{{animation:pop .5s ease-out both}}
-    @keyframes pop{{from{{opacity:0;transform:translateY(-6px)}}}}
-    .dim{{animation:pop .6s ease-out 3.2s both}}
-    .ai{{animation:ai 7s ease-in-out 3.4s both}}
-    @keyframes ai{{0%{{opacity:0}}8%,55%{{opacity:1}}65%,100%{{opacity:0}}}}
-    .ok{{animation:okk 7s ease-in-out 3.4s both}}
-    @keyframes okk{{0%,58%{{opacity:0;transform:translateY(4px)}}68%,100%{{opacity:1;transform:none}}}}
-    .hero{{animation:rise .9s ease-out both}}
-    @keyframes rise{{from{{opacity:0;transform:translateY(10px)}}}}
-    .h2{{animation-delay:.15s}}.h3{{animation-delay:.3s}}.h4{{animation-delay:.45s}}
-    .ember{{animation:ember 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}}
-    @keyframes ember{{0%,100%{{opacity:.55;transform:scale(.85)}}50%{{opacity:1;transform:scale(1.15)}}}}
-    .leaf{{transform-box:fill-box;transform-origin:center;animation:f0 10s linear infinite;opacity:0}}
-    .f1{{animation-name:f1}}.f2{{animation-name:f2}}
-    @keyframes f0{{0%{{opacity:0;transform:translate(0,0) rotate(0)}}8%{{opacity:1}}
-      30%{{transform:translate(-90px,40px) rotate(70deg)}}55%{{transform:translate(-170px,30px) rotate(-20deg)}}
-      80%{{opacity:.9;transform:translate(-270px,95px) rotate(110deg)}}100%{{opacity:0;transform:translate(-330px,150px) rotate(160deg)}}}}
-    @keyframes f1{{0%{{opacity:0;transform:translate(0,0) rotate(0)}}10%{{opacity:1}}
-      35%{{transform:translate(-60px,70px) rotate(-60deg)}}60%{{transform:translate(-150px,90px) rotate(30deg)}}
-      85%{{opacity:.8;transform:translate(-210px,160px) rotate(-90deg)}}100%{{opacity:0;transform:translate(-240px,190px) rotate(-120deg)}}}}
-    @keyframes f2{{0%{{opacity:0;transform:translate(0,0) rotate(0)}}10%{{opacity:1}}
-      40%{{transform:translate(-120px,-10px) rotate(90deg)}}70%{{opacity:.9;transform:translate(-260px,40px) rotate(20deg)}}
-      100%{{opacity:0;transform:translate(-420px,90px) rotate(200deg)}}}}
+    .ext{{animation:fadein .5s ease-out 1.2s both}}
+    @keyframes fadein{{from{{opacity:0}}}}
+    .ai{{animation:ai 9s ease-in-out 2.1s both}}
+    @keyframes ai{{0%{{opacity:0}}6%,40%{{opacity:1}}48%,100%{{opacity:0}}}}
+    .ok{{animation:okk 9s ease-in-out 2.1s both}}
+    @keyframes okk{{0%,44%{{opacity:0;transform:translateY(3px)}}52%,100%{{opacity:1;transform:none}}}}
     @media (prefers-reduced-motion:reduce){{
-      .draw,.mh,.dim,.hero,.ember,.ai{{animation:none}}
-      .ai{{opacity:0}}.ok{{animation:none;opacity:1}}.leaf{{animation:none;opacity:.9}}
+      .rise,.dim,.ext,.glow,.ok{{animation:none}}.ai{{animation:none;opacity:0}}.ok{{opacity:1}}
+      .drop,.splash,.spark{{animation:none;opacity:0}}.drift{{animation:none;opacity:0}}
     }}
   </style>
 </defs>
 <g clip-path="url(#card)">
-  <rect width="{W}" height="{H}" fill="{BG}"/>
-  <rect width="{W}" height="{H}" filter="url(#paper)"/>
+  <image width="{W}" height="{H}" href="data:image/webp;base64,{scene64}" preserveAspectRatio="xMidYMid slice"/>
+  <rect width="{W}" height="{H}" fill="url(#textwash)"/>
+  <rect width="{W}" height="{H}" fill="url(#vignette)"/>
 
-  <!-- soil in section -->
-  <rect x="0" y="{GROUND}" width="{W}" height="{H - GROUND}" fill="url(#soil)"/>
-  <rect x="0" y="{GROUND}" width="{W}" height="{H - GROUND}" fill="url(#hatch)"/>
-  <rect x="0" y="{GROUND}" width="{W}" height="{H - GROUND}" fill="url(#soilfade)"/>
-  <path d="M0 {GROUND} H{W}" stroke="#8b7560" stroke-width="1.5"/>
-  <text x="28" y="{H - 12}" class="mono" font-size="10" fill="#9c8670" letter-spacing="1">PROFILE · NTS · SYNTHETIC</text>
+  <!-- ember -->
+  <circle class="glow" cx="{ex:.1f}" cy="{ey:.1f}" r="15" fill="url(#glow)"/>
+  {''.join(sparks)}
 
-  <!-- the wooden VU -->
-  <g mask="url(#avmask2)"><g mask="url(#avmask)">
-    <image x="{AV_X}" y="{AV_Y}" width="{AV_SIZE}" height="{AV_SIZE}" href="data:image/jpeg;base64,{img64}"/>
-  </g></g>
-  <circle class="ember" cx="{ember[0]:.0f}" cy="{ember[1]:.0f}" r="16" fill="url(#glow)"/>
+  <!-- drops and drifting needles -->
+  {''.join(drops)}
+  {''.join(drift)}
 
-  <!-- roots that turn into a pipe -->
-  <g fill="none" stroke="url(#rootfade)" stroke-linecap="round">
-    <path class="draw r1" pathLength="100" stroke-width="5" d="M{av(160, 372)[0]:.0f} {GROUND} C{av(150, 395)[0]:.0f} 312 870 322 842 328 S800 {pipe_y(800):.0f} 770 {pipe_y(770) - 1:.0f}"/>
-    <path class="draw r2" pathLength="100" stroke-width="4" d="M{av(330, 368)[0]:.0f} {GROUND - 2} C{av(320, 400)[0]:.0f} 316 960 330 900 {pipe_y(900):.0f}"/>
-    <path class="draw r3" pathLength="100" stroke-width="2" d="M{av(190, 372)[0]:.0f} {GROUND} C{av(215, 392)[0]:.0f} 310 990 318 1010 334"/>
-    <path class="draw r3" pathLength="100" stroke-width="2" d="M{av(360, 366)[0]:.0f} {GROUND - 2} C{av(400, 380)[0]:.0f} 304 1120 316 1150 328"/>
-    <path class="draw r4" pathLength="100" stroke-width="1.5" d="M{av(120, 372)[0]:.0f} {GROUND} C870 304 850 300 830 312"/>
-    <path class="draw r4" pathLength="100" stroke-width="1.5" d="M{av(300, 366)[0]:.0f} {GROUND - 2} C980 300 950 304 940 318"/>
+  <!-- takeoff markup: dimension across the logo base -->
+  <g class="ext" stroke="{EMBER}" stroke-width="1" stroke-dasharray="3 3" opacity=".8">
+    <path d="M{x1:.1f} 340 V{DY + 6}"/><path d="M{x2:.1f} 334 V{DY + 6}"/>
   </g>
-
-  <!-- storm pipe in profile -->
-  <g fill="none" stroke-linecap="round">
-    <path class="draw pipe" pathLength="100" d="M900 {pipe_y(900):.1f} L160 {pipe_y(160):.1f}" stroke="#3c4a5a" stroke-width="10"/>
-    <path class="draw pipe" pathLength="100" d="M900 {pipe_y(900):.1f} L160 {pipe_y(160):.1f}" stroke="#a9b8c6" stroke-width="5"/>
-  </g>
-  {''.join(mh)}
-  <text x="670" y="{H - 8}" text-anchor="middle" class="mono dim" font-size="10" fill="#6b7b8c">Ø450 STM</text>
-
-  <!-- proposed length, then a person checks it -->
-  <g class="dim">
-    <path d="M220 308 H520 M220 302 V314 M520 302 V314" stroke="#d97706" stroke-width="1.6" fill="none"/>
+  <path class="dim" pathLength="100" d="M{x1:.1f} {DY} H{x2:.1f}" stroke="{EMBER}" stroke-width="1.6" fill="none"/>
+  <g class="ext" fill="{EMBER}">
+    <path d="M{x1:.1f} {DY} l8 -3.5 v7z"/><path d="M{x2:.1f} {DY} l-8 -3.5 v7z"/>
   </g>
   <g class="ai">
-    <rect x="262" y="297" width="216" height="22" rx="6" fill="#fff7ed" stroke="#f59e0b"/>
-    <text x="370" y="312" text-anchor="middle" class="mono" font-size="12" fill="#b45309">AI proposal · L = 128.4 m</text>
+    <rect x="{mid - ai_w / 2:.1f}" y="{DY - 12}" width="{ai_w:.0f}" height="24" rx="12" fill="{EMBER_SOFT}" stroke="{EMBER}"/>
+    <text x="{mid:.1f}" y="{DY + 4}" text-anchor="middle" class="f-mono" font-size="11.5" fill="#b3420a">{AI_TXT}</text>
   </g>
   <g class="ok">
-    <rect x="252" y="297" width="236" height="22" rx="6" fill="#ecfdf5" stroke="#10b981"/>
-    <text x="370" y="312" text-anchor="middle" class="mono" font-size="12" fill="#047857">✓ 128.4 m · checked by a person</text>
+    <rect x="{mid - ok_w / 2:.1f}" y="{DY - 12}" width="{ok_w:.0f}" height="24" rx="12" fill="{OK_SOFT}" stroke="{OK}"/>
+    <text x="{mid:.1f}" y="{DY + 4}" text-anchor="middle" class="f-mono" font-size="11.5" fill="{OK}">{OK_TXT}</text>
   </g>
 
-  <!-- leaves: contribution squares and needles -->
-  {''.join(needles)}
-  {''.join(leaves)}
-
-  <!-- name -->
-  <text x="56" y="118" class="sans hero" font-size="62" font-weight="700" fill="#2b2119">Mickey Vu</text>
-  <text x="59" y="162" class="sans hero h2" font-size="24" fill="#4f6b2c">AI workflows for heavy-civil estimating</text>
-  <text x="59" y="204" class="mono hero h3" font-size="15" fill="#86684b">takeoff · estimate QA · MCP agents · human-in-the-loop</text>
-  <text x="59" y="238" class="mono hero h4" font-size="13" fill="#a08c7a">Langley, BC · Canada</text>
+  <!-- type -->
+  <text x="62" y="98" class="f-mono rise" font-size="12.5" letter-spacing="3" fill="{DUST}">HEAVY CIVIL · AI · BRITISH COLUMBIA</text>
+  <text x="56" y="192" class="f-display rise" style="animation-delay:.1s" font-size="96" letter-spacing="-1.5" fill="{BARK}">Mickey Vu</text>
+  <text x="62" y="236" class="f-sans rise" style="animation-delay:.25s" font-size="24" fill="{MOSS}">AI workflows for heavy-civil estimating</text>
+  {''.join(chip_svg)}
+  <text x="62" y="336" class="f-sans rise" style="animation-delay:.8s" font-size="14" fill="{DUST}">Langley, BC · Canada</text>
 </g>
-<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="16" fill="none" stroke="#d9cfc5"/>
+<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="18" fill="none" stroke="#d8ccbf"/>
 </svg>
 '''
 

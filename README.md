@@ -1,13 +1,13 @@
-<img src="assets/banner.svg" width="100%" alt="Mickey Vu — AI workflows for heavy-civil estimating. The wooden VU logo grows roots that turn into a storm pipe in profile; an AI proposes its length and a person checks it, while green contribution squares drift off like leaves.">
+<img src="assets/banner.svg" width="100%" alt="Mickey Vu — AI workflows for heavy-civil estimating. A wooden VU made of bark and moss stands on sand; water drips from its sprouts, an ember glows at its base, and a dimension line under it is proposed by AI, then checked by a person.">
 
 <p align="center">
   <img src="assets/typing.svg" width="88%" alt="Typing line: building MCP tools for Bluebeam takeoff / AI prepares, a person checks, a person decides / turning civil drawings into reviewable quantities / local-first, synthetic data, tested">
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/vutaiduc/"><img src="https://img.shields.io/badge/LinkedIn-vutaiduc-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn: vutaiduc"></a>
-  <img src="https://img.shields.io/badge/Langley%2C_BC-Canada-D52B1E?style=for-the-badge" alt="Langley, BC, Canada">
-  <img src="https://img.shields.io/badge/open_to-collaboration-2EA44F?style=for-the-badge" alt="Open to collaboration">
+  <a href="https://www.linkedin.com/in/vutaiduc/"><img src="https://img.shields.io/badge/LinkedIn-vutaiduc-556B2F?style=for-the-badge&logo=linkedin&logoColor=F2EDE9&labelColor=2A1C12" alt="LinkedIn: vutaiduc"></a>
+  <img src="https://img.shields.io/badge/Langley%2C_BC-Canada-8A5A33?style=for-the-badge&labelColor=2A1C12" alt="Langley, BC, Canada">
+  <img src="https://img.shields.io/badge/open_to-collaboration-E8590C?style=for-the-badge&labelColor=2A1C12" alt="Open to collaboration">
 </p>
 
 ## 👋 Hi, I'm Mickey
@@ -29,7 +29,7 @@ One rule runs through every project here: **AI prepares, a person checks, a pers
 ### 📐 [civil-takeoff-markups-mcp](https://github.com/taiduc1302/civil-takeoff-markups-mcp)
 Lets an AI agent place **native takeoff measurements in Bluebeam** through MCP. Every quantity stays a proposal until a person approves it.
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![MCP](https://img.shields.io/badge/MCP-black?style=flat-square) ![Bluebeam](https://img.shields.io/badge/Bluebeam_Revu-0B5394?style=flat-square)
+![Python](https://img.shields.io/badge/Python-5B4636?style=flat-square&logo=python&logoColor=F2EDE9) ![MCP](https://img.shields.io/badge/MCP-5B4636?style=flat-square) ![Bluebeam](https://img.shields.io/badge/Bluebeam_Revu-5B4636?style=flat-square)
 
 </td>
 <td width="50%" valign="top">
@@ -37,7 +37,7 @@ Lets an AI agent place **native takeoff measurements in Bluebeam** through MCP. 
 ### 🔍 [Civil Estimate Review Auditor](https://github.com/taiduc1302/civil-bid-readiness-auditor)
 Deterministic **review queue for civil estimate exports** (CSV/XLSX): row-linked findings, human dispositions, and a verifiable ZIP review package.
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Local-first](https://img.shields.io/badge/local--first-555?style=flat-square)
+![Python](https://img.shields.io/badge/Python-5B4636?style=flat-square&logo=python&logoColor=F2EDE9) ![Local-first](https://img.shields.io/badge/local--first-5B4636?style=flat-square)
 
 </td>
 </tr>
@@ -48,7 +48,7 @@ Deterministic **review queue for civil estimate exports** (CSV/XLSX): row-linked
 Civil construction English with **real drawings, role packs and spaced review** — for estimators, field staff and learners.
 **[▶ Try it live](https://taiduc1302.github.io/construction-vocabulary-trainer/)**
 
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![GitHub Pages](https://img.shields.io/badge/live-GitHub_Pages-222?style=flat-square&logo=github)
+![JavaScript](https://img.shields.io/badge/JavaScript-5B4636?style=flat-square&logo=javascript&logoColor=F2EDE9) ![GitHub Pages](https://img.shields.io/badge/live-GitHub_Pages-556B2F?style=flat-square&logo=github&logoColor=F2EDE9&labelColor=2A1C12)
 
 </td>
 <td width="50%" valign="top">
@@ -56,7 +56,7 @@ Civil construction English with **real drawings, role packs and spaced review** 
 ### 🧭 [AI Model Advisor](https://github.com/taiduc1302/ai-model-advisor)
 Picks a **model, reasoning effort and execution mode** for a task, then learns from the real outcome. Heuristic, honest about it.
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Web UI + CLI](https://img.shields.io/badge/web_UI_+_CLI-555?style=flat-square)
+![Python](https://img.shields.io/badge/Python-5B4636?style=flat-square&logo=python&logoColor=F2EDE9) ![Web UI + CLI](https://img.shields.io/badge/web_UI_+_CLI-5B4636?style=flat-square)
 
 </td>
 </tr>
@@ -91,16 +91,16 @@ Most of my construction tools live in private repos because they run on real pro
 ## 🧰 Toolbox
 
 <p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
-  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js">
-  <img src="https://img.shields.io/badge/Claude_Code-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Claude Code">
-  <img src="https://img.shields.io/badge/MCP-000000?style=for-the-badge" alt="Model Context Protocol">
-  <img src="https://img.shields.io/badge/Bluebeam_Revu-0B5394?style=for-the-badge" alt="Bluebeam Revu">
-  <img src="https://img.shields.io/badge/HCSS_HeavyBid-F28C28?style=for-the-badge" alt="HCSS HeavyBid">
-  <img src="https://img.shields.io/badge/Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white" alt="Excel">
-  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions">
+  <img src="https://img.shields.io/badge/Python-2A1C12?style=for-the-badge&logo=python&logoColor=F2EDE9" alt="Python">
+  <img src="https://img.shields.io/badge/TypeScript-2A1C12?style=for-the-badge&logo=typescript&logoColor=F2EDE9" alt="TypeScript">
+  <img src="https://img.shields.io/badge/JavaScript-2A1C12?style=for-the-badge&logo=javascript&logoColor=F2EDE9" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Node.js-2A1C12?style=for-the-badge&logo=nodedotjs&logoColor=F2EDE9" alt="Node.js">
+  <img src="https://img.shields.io/badge/Claude_Code-2A1C12?style=for-the-badge&logo=claude&logoColor=F2EDE9" alt="Claude Code">
+  <img src="https://img.shields.io/badge/MCP-2A1C12?style=for-the-badge" alt="Model Context Protocol">
+  <img src="https://img.shields.io/badge/Bluebeam_Revu-2A1C12?style=for-the-badge" alt="Bluebeam Revu">
+  <img src="https://img.shields.io/badge/HCSS_HeavyBid-2A1C12?style=for-the-badge" alt="HCSS HeavyBid">
+  <img src="https://img.shields.io/badge/Excel-2A1C12?style=for-the-badge&logo=microsoftexcel&logoColor=F2EDE9" alt="Excel">
+  <img src="https://img.shields.io/badge/GitHub_Actions-2A1C12?style=for-the-badge&logo=githubactions&logoColor=F2EDE9" alt="GitHub Actions">
 </p>
 
 ## 📊 Activity
