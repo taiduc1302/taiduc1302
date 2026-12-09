@@ -1,7 +1,10 @@
-<img src="assets/banner.svg" width="100%" alt="Mickey Vu — AI workflows for heavy-civil estimating. A wooden VU made of bark and moss stands on sand; water drips from its sprouts, an ember glows at its base, and a dimension line under it is proposed by AI, then checked by a person.">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-night.svg">
+  <img src="assets/banner-day.svg" width="100%" alt="MICKEY spelled in mossy logs next to a wooden VU. The scene follows the seasons and the viewer's light or dark theme; an ember glows at the base, and a dimension under VU is proposed by AI and then checked by a person.">
+</picture>
 
 <p align="center">
-  <img src="assets/typing.svg" width="88%" alt="Typing line: building MCP tools for Bluebeam takeoff / AI prepares, a person checks, a person decides / turning civil drawings into reviewable quantities / local-first, synthetic data, tested">
+  <img src="assets/typing.svg" width="88%" alt="Typing line: building AI agents that do real work / AI prepares, a person checks, a person decides / drawings to quantities to estimates / also: language learning, research, small games / local-first, tested, honest about limits">
 </p>
 
 <p align="center">
@@ -12,13 +15,15 @@
 
 ## 👋 Hi, I'm Mickey
 
-I work in **heavy-civil construction in British Columbia** and build AI tools for the people who price it: estimators who measure drawings, check quantities and put bids together against a deadline.
+I build **AI tools and agent workflows for the work I actually do**. Most of it is heavy-civil construction estimating in British Columbia — drawings, quantities, quotes, bids. The rest is whatever I need next: language learning, research, design, a few small games.
 
-One rule runs through every project here: **AI prepares, a person checks, a person decides.** A tool may propose a quantity; only a person approves it.
+One rule runs through all of it: **AI prepares, a person checks, a person decides.**
 
-- 🏗️ **Domain:** roads, pipe and site works — takeoff, estimate review, bid preparation
-- 🤖 **Building:** MCP servers and agent workflows that read civil drawings and place measurements in Bluebeam Revu
+- 🏗️ **Day to day:** takeoff from civil drawings, estimate review, tender search — with MCP servers and agents around Bluebeam Revu and HeavyBid
+- 🤖 **Also building:** model and workflow advisors, learning apps, research workbenches, design systems
 - 🧪 **Style:** local-first, synthetic data in public repos, tests before claims
+
+<sub>🌲 The banner changes with the seasons in Langley, BC and switches to night when your GitHub theme is dark.</sub>
 
 ## 🛠️ Featured work
 
@@ -63,8 +68,10 @@ Picks a **model, reasoning effort and execution mode** for a task, then learns f
 </table>
 
 <details>
-<summary><b>🎒 More projects</b> — design, research, games</summary>
+<summary><b>🎒 More projects</b> — public and private, construction and everything else</summary>
 <br>
+
+**Public**
 
 | Project | What it is |
 |---|---|
@@ -73,20 +80,22 @@ Picks a **model, reasoning effort and execution mode** for a task, then learns f
 | [little-hearth-companion](https://github.com/taiduc1302/little-hearth-companion) | Cozy virtual pet prototype with a collaborative postcard workshop |
 | [statement-calendar](https://github.com/taiduc1302/statement-calendar) | Tracks when bank and investment statements are due, uploaded and processed (demo data only) |
 
+**🔒 Private — in active development and in daily use by me**
+
+These run on real work, so they stay private for now. Some of them may become public once they are cleaned up and rebuilt on synthetic data.
+
+| Project | What it is |
+|---|---|
+| screen2xyz | Civil plan digitizer and takeoff engine: reads PDF plans, proposes reviewable quantities, writes native Bluebeam markups |
+| excavation-grid-model | Grid model for cut/fill and bulk excavation volumes from survey and design surfaces |
+| agtek-bulk-takeoff-kit | Automation and reconciliation for bulk-excavation takeoff in AGTEK Gradework |
+| project-story-3d | 3D/4D walkthrough of civil works built from takeoff markups |
+| canada-tender-finder · buildmatch-tender-finder | Public tender discovery, scoring and bid preparation for the Canadian construction market, with a review console |
+| civil-estimating-trainer | Offline trainer for heavy-civil estimating vocabulary and standards |
+| langley-delivery-copilot | Offline helper for delivery drivers: is this offer worth taking? |
+| vietnamese-family-learning | A Vietnamese learning plan and lessons for my family |
+
 </details>
-
-## 🔒 In private development
-
-Most of my construction tools live in private repos because they run on real project work. Some of them will go public once they are cleaned up and rebuilt on synthetic data.
-
-- 🗺️ **screen2xyz** — civil plan digitizer and takeoff engine: reads PDF plans, proposes reviewable quantities and writes native Bluebeam markups
-- ⛏️ **excavation-grid-model** — grid model for cut/fill and bulk excavation volumes
-- 🚜 **agtek-bulk-takeoff-kit** — automation and reconciliation for bulk-excavation takeoff in AGTEK Gradework
-- 🎬 **project-story-3d** — 3D/4D walkthrough of civil works built from takeoff markups
-- 📡 **canada-tender-finder** · **buildmatch-tender-finder** — public tender discovery, scoring and bid preparation for the Canadian construction market
-- 🎓 **civil-estimating-trainer** — offline trainer for heavy-civil estimating vocabulary and standards
-
-<sub>🔜 Watch this space — or <a href="https://www.linkedin.com/in/vutaiduc/">message me on LinkedIn</a> if one of these is relevant to your work.</sub>
 
 ## 🧰 Toolbox
 
@@ -109,6 +118,10 @@ Most of my construction tools live in private repos because they run on real pro
   <img src="assets/stats.svg" width="88%" alt="Contribution, streak, stars and language stats, refreshed daily by a GitHub Action">
 </p>
 
+<p align="center">
+  <img src="assets/forest.svg" width="88%" alt="Contribution forest: one pine per week of the last year, its height set by that week's contributions. Refreshed daily.">
+</p>
+
 **🔭 Recently pushed** <sub>(updated daily)</sub>
 
 <!--RECENT:START-->
@@ -125,4 +138,4 @@ Most of my construction tools live in private repos because they run on real pro
   </picture>
 </p>
 
-<p align="center"><sub>All public repos use synthetic or public data only. Stats, the snake and the "recently pushed" list refresh themselves every day.</sub></p>
+<p align="center"><sub>All public repos use synthetic or public data only. The banner, stats, forest, snake and "recently pushed" list refresh themselves every day.</sub></p>

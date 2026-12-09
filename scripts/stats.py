@@ -6,6 +6,7 @@ Needs GITHUB_TOKEN in the environment. Run: python scripts/stats.py
 from __future__ import annotations
 
 import datetime as dt
+import math
 import json
 import os
 import re
@@ -13,7 +14,7 @@ import urllib.request
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from svgkit import (BARK, BARK_SOFT, CARD, DUST, LINE, MOSS, PAPER, PAPER_DEEP, SERIES,
+from svgkit import (BARK, BARK_SOFT, CARD, DUST, LINE, MOSS, MOSS_LIGHT, PAPER, PAPER_DEEP, SERIES,
                     font_css)
 
 USER = os.environ.get("PROFILE_USER", "taiduc1302")
@@ -170,10 +171,73 @@ def recent(u: dict) -> str:
     return "\n".join(lines[:4])
 
 
+def forest(u: dict) -> str:
+    """One pine per week of the last year; its height follows that week's contributions."""
+    weeks = u["contributionsCollection"]["contributionCalendar"]["weeks"][-52:]
+    totals = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in weeks]
+    top = max(totals) or 1
+    month = dt.date.today().month
+    winter = month in (12, 1, 2)
+    autumn = month in (9, 10, 11)
+    W, H, G = 760, 250, 196             # width, height, ground line
+    x0, step = 30, (760 - 60) / 52
+    crowns = ["#8aa356", "#6f8f3f", MOSS, "#45592a"] if not autumn else ["#d9a03a", "#c7742a", "#a8553a", MOSS]
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
+         f'aria-label="Contribution forest: one tree per week for the last 52 weeks, height by contributions. '
+         f'Busiest week: {top} contributions.">',
+         '<style>' + font_css("sans", "mono") +
+         f'.h{{font-size:11px;letter-spacing:2px;fill:{DUST}}}.l{{font-size:10px;fill:{DUST}}}'
+         '.tree{transform-box:fill-box;transform-origin:50% 100%;animation:grow 1.1s cubic-bezier(.2,.8,.2,1.15) both}'
+         '@keyframes grow{from{transform:scaleY(0)}}'
+         '.wind{transform-box:fill-box;transform-origin:50% 100%;animation:wind 5s ease-in-out infinite}'
+         '@keyframes wind{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.4deg)}}'
+         '@media (prefers-reduced-motion:reduce){.tree,.wind{animation:none}}</style>',
+         f'<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{PAPER}"/>'
+         f'<stop offset="1" stop-color="{CARD}"/></linearGradient></defs>',
+         f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="18" fill="url(#sky)" stroke="{LINE}"/>',
+         f'<text x="26" y="32" class="f-mono h">CONTRIBUTION FOREST · ONE TREE PER WEEK</text>',
+         f'<text x="{W - 26}" y="32" text-anchor="end" class="f-mono h">BUSIEST WEEK: {top}</text>',
+         f'<path d="M20 {G} H{W - 20}" stroke="{LINE}" stroke-width="2"/>',
+         f'<rect x="20" y="{G + 1}" width="{W - 40}" height="10" fill="{PAPER_DEEP}" opacity=".6"/>']
+    for i, c in enumerate(totals):
+        cx = x0 + step * (i + .5)
+        delay = .2 + i * .025
+        if c == 0:
+            s.append(f'<path d="M{cx - 3:.1f} {G} q3 -7 6 0" fill="none" stroke="{MOSS_LIGHT}" stroke-width="1.4"/>')
+            continue
+        h = 14 + 128 * math.sqrt(c / top)
+        w = 6 + 9 * math.sqrt(c / top)
+        col = crowns[min(3, int(4 * c / (top + 1)))]
+        trunk = max(4, h * .14)
+        tiers = []
+        for k in range(3):
+            tb = G - trunk - (h - trunk) * k * .28
+            tt = tb - (h - trunk) * .52
+            tw = w * (1 - k * .22)
+            tiers.append(f'<path d="M{cx - tw:.1f} {tb:.1f} L{cx:.1f} {tt:.1f} L{cx + tw:.1f} {tb:.1f}Z" fill="{col}"/>')
+            if winter:
+                tiers.append(f'<path d="M{cx - tw * .35:.1f} {tt + (tb - tt) * .35:.1f} L{cx:.1f} {tt:.1f} L{cx + tw * .35:.1f} {tt + (tb - tt) * .35:.1f}Z" fill="#ffffff" opacity=".9"/>')
+        s.append(f'<g class="tree" style="animation-delay:{delay:.2f}s"><g class="wind" style="animation-delay:-{i * .37 % 5:.2f}s">'
+                 f'<rect x="{cx - 1.3:.1f}" y="{G - trunk:.1f}" width="2.6" height="{trunk:.1f}" fill="#7a5232"/>'
+                 + "".join(tiers) + '</g></g>')
+    # month labels under the ground
+    last = None
+    for i, w in enumerate(weeks):
+        m = dt.date.fromisoformat(w["contributionDays"][0]["date"]).strftime("%b")
+        if m != last and i < 51:
+            s.append(f'<text x="{x0 + step * i:.1f}" y="{G + 30}" class="f-sans l">{m}</text>')
+            last = m
+    if winter:
+        s.append(f'<rect x="20" y="{G - 3}" width="{W - 40}" height="6" rx="3" fill="#ffffff" opacity=".85"/>')
+    s.append("</svg>\n")
+    return "".join(s)
+
+
 def main() -> None:
     u = gql(QUERY, {"login": USER})
     (ROOT / "assets").mkdir(exist_ok=True)
     (ROOT / "assets" / "stats.svg").write_text(card(u), encoding="utf-8")
+    (ROOT / "assets" / "forest.svg").write_text(forest(u), encoding="utf-8")
 
     readme = ROOT / "README.md"
     text = readme.read_text(encoding="utf-8")

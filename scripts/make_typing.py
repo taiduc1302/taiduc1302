@@ -8,10 +8,11 @@ from xml.sax.saxutils import escape
 from svgkit import BARK, EMBER, LINE, MOSS, font_css
 
 PHRASES = [
-    "building MCP tools for Bluebeam takeoff",
+    "building AI agents that do real work",
     "AI prepares · a person checks · a person decides",
-    "turning civil drawings into reviewable quantities",
-    "local-first · synthetic data · tested",
+    "drawings → quantities → estimates",
+    "also: language learning, research, small games",
+    "local-first · tested · honest about limits",
 ]
 SLOT = 4.0           # seconds per phrase
 CHAR_W = 10.8        # px per character at 18px (forced with textLength)
