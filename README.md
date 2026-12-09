@@ -18,7 +18,10 @@
 </p>
 
 <!--WAVES:START-->
-<p align="center"><sub>No waves yet. Be the first 🌱</sub></p>
+<p align="center">
+<a href="https://github.com/taiduc1302"><img src="https://github.com/taiduc1302.png?size=80" width="40" height="40" alt="taiduc1302" title="taiduc1302"></a>
+</p>
+<p align="center"><sub>1 wave so far · newest first</sub></p>
 <!--WAVES:END-->
 
 ## 👋 Hi, I'm Mike
