@@ -1,4 +1,4 @@
-"""Build assets/banner-day.svg and assets/banner-night.svg over the MICKEY VU scenes.
+"""Build assets/banner-day.svg and assets/banner-night.svg over the MIKE VU scenes.
 
 GitHub shows the night banner to viewers with a dark theme (<picture> in the
 README). The season is picked from today's date (Langley, BC) and the daily
@@ -7,7 +7,7 @@ workflow rebuilds both banners, so the scene changes through the year:
   spring: drifting petals and blossoms on the sprouts
   summer: butterflies by day, extra fireflies at night
   autumn: falling orange leaves
-Always: sprouts swaying on the logs, water drops, the ember with sparks,
+Always: water drops, the ember with sparks,
 drifting needles, and a dimension under VU that AI proposes and a person checks.
 Night adds stars, a moon and fireflies.
 
@@ -122,17 +122,6 @@ def build(mode: str) -> str:
         parts.append(f'<circle class="spark" style="--dx:{rnd.uniform(-12, 16):.0f}px;animation-duration:{dur:.1f}s;animation-delay:-{rnd.uniform(0, dur):.1f}s" '
                      f'cx="{ex + rnd.uniform(-3, 3):.1f}" cy="{ey - 4:.1f}" r="{rnd.uniform(.9, 1.7):.1f}" fill="#ffb347"/>')
 
-    # ---- sprouts on the MICKEY logs (outer top ends)
-    tops = sorted(META["tops"], key=lambda p: p[0])
-    chosen, last = [], -999
-    for x, y in tops:
-        if x - last > 70:
-            chosen.append((x, y)); last = x
-    for i, (x, y) in enumerate(chosen):
-        if i % 2 == 0 or i == len(chosen) - 1:
-            parts.append(sprout(x + rnd.uniform(-4, 4), y + 4, rnd.choice([-1, 1]) * rnd.uniform(.3, .9), rnd,
-                                blossom=SEASON == "spring"))
-
     # ---- snow caps and snowy ground
     if SEASON == "winter":
         snow = "#eef3fb" if night else "#ffffff"
@@ -221,12 +210,12 @@ def build(mode: str) -> str:
 <text x="{mid:.1f}" y="{dy + 4}" text-anchor="middle" class="f-mono" font-size="11.5" fill="{okc}">{ok_t}</text></g>''')
 
     # ---- type
-    parts.append(f'''<text x="72" y="64" class="f-mono rise" font-size="12.5" letter-spacing="3" fill="{muted}">AI ENGINEERING · AGENTS · AUTOMATION</text>
-<text x="{W - (110 if night else 40)}" y="64" text-anchor="end" class="f-mono rise" font-size="12.5" letter-spacing="2" fill="{muted}">{LABEL.upper()} IN LANGLEY, BC</text>
+    parts.append(f'''<text x="72" y="48" class="f-mono rise" font-size="12.5" letter-spacing="3" fill="{muted}">AI ENGINEERING · AGENTS · AUTOMATION</text>
+<text x="{W - (110 if night else 40)}" y="48" text-anchor="end" class="f-mono rise" font-size="12.5" letter-spacing="2" fill="{muted}">{LABEL.upper()} IN LANGLEY, BC</text>
 <text x="72" y="{FLOOR + 56}" class="rise" style="animation-delay:.3s" font-size="20"><tspan class="f-sans-strong" fill="{ink}">AI tools for the work I actually do</tspan><tspan class="f-sans" fill="{ink2}"> · estimating, learning, research, games</tspan></text>''')
 
-    title = "Mickey Vu — AI tools for the work I actually do"
-    desc = (f"MICKEY spelled in mossy logs next to a wooden VU, {'at night under the moon and stars' if night else 'in daylight'}, in {SEASON}. "
+    title = "Mike Vu — AI tools for the work I actually do"
+    desc = (f"MIKE spelled in real mossy logs next to a wooden VU, {'at night under the moon and stars' if night else 'in daylight'}, in {SEASON}. "
             "An ember glows at the base, and a dimension under VU is proposed by AI and then checked by a person.")
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t d">
 <title id="t">{title}</title><desc id="d">{desc}</desc>
