@@ -1,0 +1,115 @@
+<img src="assets/banner.svg" width="100%" alt="Mickey Vu — AI workflows for heavy-civil estimating. Animation: an AI proposes a takeoff measurement along a road centreline, then a person checks it.">
+
+<p align="center">
+  <img src="assets/typing.svg" width="88%" alt="Typing line: building MCP tools for Bluebeam takeoff / AI prepares, a person checks, a person decides / turning civil drawings into reviewable quantities / local-first, synthetic data, tested">
+</p>
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/vutaiduc/"><img src="https://img.shields.io/badge/LinkedIn-vutaiduc-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn: vutaiduc"></a>
+  <img src="https://img.shields.io/badge/Langley%2C_BC-Canada-D52B1E?style=for-the-badge" alt="Langley, BC, Canada">
+  <img src="https://img.shields.io/badge/open_to-collaboration-2EA44F?style=for-the-badge" alt="Open to collaboration">
+</p>
+
+## 👋 Hi, I'm Mickey
+
+I work in **heavy-civil construction in British Columbia** and build AI tools for the people who price it: estimators who measure drawings, check quantities and put bids together against a deadline.
+
+One rule runs through every project here: **AI prepares, a person checks, a person decides.** A tool may propose a quantity; only a person approves it.
+
+- 🏗️ **Domain:** roads, pipe and site works — takeoff, estimate review, bid preparation
+- 🤖 **Building:** MCP servers and agent workflows that read civil drawings and place measurements in Bluebeam Revu
+- 🧪 **Style:** local-first, synthetic data in public repos, tests before claims
+
+## 🛠️ Featured work
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 📐 [civil-takeoff-markups-mcp](https://github.com/taiduc1302/civil-takeoff-markups-mcp)
+Lets an AI agent place **native takeoff measurements in Bluebeam** through MCP. Every quantity stays a proposal until a person approves it.
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![MCP](https://img.shields.io/badge/MCP-black?style=flat-square) ![Bluebeam](https://img.shields.io/badge/Bluebeam_Revu-0B5394?style=flat-square)
+
+</td>
+<td width="50%" valign="top">
+
+### 🔍 [Civil Estimate Review Auditor](https://github.com/taiduc1302/civil-bid-readiness-auditor)
+Deterministic **review queue for civil estimate exports** (CSV/XLSX): row-linked findings, human dispositions, and a verifiable ZIP review package.
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Local-first](https://img.shields.io/badge/local--first-555?style=flat-square)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🗣️ [Construction English Trainer](https://github.com/taiduc1302/construction-vocabulary-trainer)
+Civil construction English with **real drawings, role packs and spaced review** — for estimators, field staff and learners.
+**[▶ Try it live](https://taiduc1302.github.io/construction-vocabulary-trainer/)**
+
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![GitHub Pages](https://img.shields.io/badge/live-GitHub_Pages-222?style=flat-square&logo=github)
+
+</td>
+<td width="50%" valign="top">
+
+### 🧭 [AI Model Advisor](https://github.com/taiduc1302/ai-model-advisor)
+Picks a **model, reasoning effort and execution mode** for a task, then learns from the real outcome. Heuristic, honest about it.
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Web UI + CLI](https://img.shields.io/badge/web_UI_+_CLI-555?style=flat-square)
+
+</td>
+</tr>
+</table>
+
+<details>
+<summary><b>🎒 More projects</b> — design, research, games</summary>
+<br>
+
+| Project | What it is |
+|---|---|
+| [design-reference-library](https://github.com/taiduc1302/design-reference-library) | Curated, implementation-ready UI patterns and a framework-neutral component kit |
+| [global-kinship-research](https://github.com/taiduc1302/global-kinship-research) | Local-first genealogy workbench: sources, research plans, read-only AI evidence tools |
+| [little-hearth-companion](https://github.com/taiduc1302/little-hearth-companion) | Cozy virtual pet prototype with a collaborative postcard workshop |
+| [statement-calendar](https://github.com/taiduc1302/statement-calendar) | Tracks when bank and investment statements are due, uploaded and processed (demo data only) |
+
+</details>
+
+## 🧰 Toolbox
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js">
+  <img src="https://img.shields.io/badge/Claude_Code-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Claude Code">
+  <img src="https://img.shields.io/badge/MCP-000000?style=for-the-badge" alt="Model Context Protocol">
+  <img src="https://img.shields.io/badge/Bluebeam_Revu-0B5394?style=for-the-badge" alt="Bluebeam Revu">
+  <img src="https://img.shields.io/badge/HCSS_HeavyBid-F28C28?style=for-the-badge" alt="HCSS HeavyBid">
+  <img src="https://img.shields.io/badge/Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white" alt="Excel">
+  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions">
+</p>
+
+## 📊 Activity
+
+<p align="center">
+  <img src="assets/stats.svg" width="88%" alt="Contribution, streak, stars and language stats, refreshed daily by a GitHub Action">
+</p>
+
+**🔭 Recently pushed** <sub>(updated daily)</sub>
+
+<!--RECENT:START-->
+- [`design-reference-library`](https://github.com/taiduc1302/design-reference-library) — Curated, implementation-ready UI patterns and a framework-neutral component kit. Synthetic data only. <sub>· pushed Dec 09, 2026</sub>
+- [`ai-model-advisor`](https://github.com/taiduc1302/ai-model-advisor) — Pick an AI model, reasoning effort and execution mode for a task, then learn from the real outcome. Local-first web UI and CLI. <sub>· pushed Dec 09, 2026</sub>
+- [`civil-takeoff-markups-mcp`](https://github.com/taiduc1302/civil-takeoff-markups-mcp) — Method, synthetic sheet and checks for letting an AI agent place native takeoff measurements in Bluebeam through MCP. Every quantity stays a proposal until a person approves it. <sub>· pushed Dec 09, 2026</sub>
+- [`civil-bid-readiness-auditor`](https://github.com/taiduc1302/civil-bid-readiness-auditor) — Civil Estimate Review Auditor: deterministic, local-first review queue for CSV/XLSX civil estimate exports. Findings for a person to review, not a bid approval. <sub>· pushed Dec 09, 2026</sub>
+<!--RECENT:END-->
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/taiduc1302/taiduc1302/output/snake-dark.svg">
+    <img src="https://raw.githubusercontent.com/taiduc1302/taiduc1302/output/snake.svg" width="100%" alt="A snake eating my contribution graph">
+  </picture>
+</p>
+
+<p align="center"><sub>All public repos use synthetic or public data only. Stats, the snake and the "recently pushed" list refresh themselves every day.</sub></p>
