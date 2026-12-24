@@ -39,6 +39,8 @@ One rule runs through all of it: **AI prepares, a person checks, a person decide
 ## 🛠️ Featured work
 
 > 🆕 **[Colossus 2 in 3D](https://taiduc1302.github.io/colossus-2-3d/)**: turn, zoom and step through how the Memphis site of a gigawatt AI data center could have been built, in 16 stages, from public data. Code and credits: [colossus-2-3d](https://github.com/taiduc1302/colossus-2-3d).
+>
+> 🆕 **[A data center in the sea, in 3D](https://taiduc1302.github.io/lingang-3d/)**: how the Lingang offshore data center off Shanghai was built, delivered and run, in 17 stages and five languages, from public data. [Film, 4:28](https://youtu.be/yH6Sb2yTNLs). Code and credits: [lingang-3d](https://github.com/taiduc1302/lingang-3d).
 
 <table>
 <tr>
