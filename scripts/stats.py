@@ -1,4 +1,4 @@
-"""Daily profile refresh: assets/stats.svg and the "recently pushed" list in README.md.
+"""Daily profile refresh: stats.svg, forest.svg, trophies.svg and gitlog.svg in assets/.
 
 Uses only the standard library and the GitHub GraphQL API.
 Needs GITHUB_TOKEN in the environment. Run: python scripts/stats.py
@@ -269,7 +269,7 @@ def main() -> None:
     new = re.sub(r"<!--RECENT:START-->.*?<!--RECENT:END-->",
                  lambda m: "<!--RECENT:START-->\n" + recent(u) + "\n<!--RECENT:END-->", text, flags=re.S)
     readme.write_text(new, encoding="utf-8")
-    print("stats.svg and README recent list updated")
+    print("stats.svg, forest.svg, trophies.svg and gitlog.svg updated")
 
 
 if __name__ == "__main__":
