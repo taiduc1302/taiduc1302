@@ -63,7 +63,7 @@ def git_log(commits: list[dict]) -> str:
     lines = commits[:7]
     H = 74 + 26 * len(lines) + 46
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
-         'aria-label="Latest commits across my public repositories: ' + escape("; ".join(f'{c["repo"]}: {c["message"]}' for c in lines)) + '">',
+         'aria-label="Latest commits across my public repositories: ' + escape("; ".join(f'{c["repo"]}: {c["message"]}' for c in lines), {'"': "&quot;"}) + '">',
          '<style>' + font_css("mono") +
          '.m{font-size:13.5px}.ln{opacity:0;animation:show .01s linear both}@keyframes show{to{opacity:1}}'
          '.wipe{animation:wipe .9s steps(40) both;transform-box:fill-box;transform-origin:right}'
