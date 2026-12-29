@@ -2,6 +2,7 @@
 
 Source fonts (SIL Open Font License, from github.com/google/fonts):
   Inter[opsz,wght].ttf, Fraunces[SOFT,WONK,opsz,wght].ttf, JetBrainsMono[wght].ttf
+Save them as Inter.ttf, Fraunces.ttf and JetBrainsMono.ttf, and their licences as OFL-<font>.txt.
 Run: python scripts/make_fonts.py <folder with the three .ttf files>
 Output: assets/fonts/*.woff2 (Latin subset), licences in assets/fonts/LICENSES/.
 """
